@@ -1,10 +1,38 @@
-# Predictive Quality · MLOps
+# Veto: is a quality model worth it?
 
-*English · [Español](README.es.md)*
+*English · [Español](README.es.md) · [Deutsch](README.de.md)*
 
-**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops)** | **[Project page](https://jesusrlgonzalez.github.io/veto-quality-model/)**
+**[Try it](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops)** | **[Project page](https://jesusrlgonzalez.github.io/veto-quality-model/)**
 
-> **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/vale-la-pena-un-modelo-de-calidad/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+**The question.** A semiconductor line has 590 sensors and few bad lots. Is it worth adding a model that flags which lots to inspect?
+
+**The answer: not yet.** The estimated saving was 7,250 pesos over 313 lots, but its interval runs from losing 22 thousand to gaining 20 thousand. I would not put that model on the line. The lots are real (SECOM, 2008); the costs are my assumptions.
+
+## How I thought about it
+
+1. **What it looked like.** With lots split at random, the model looked better: 0.154 average precision (PR-AUC).
+2. **What stopped me.** A random split lets the model learn from future lots. A plant cannot do that. Respecting the dates, it fell to 0.089, close to having no model (0.054).
+3. **What I compared it with.** Not another model, but what the plant can do without one: let everything pass (85,000 pesos) or inspect everything (86,750). With the model: 77,750.
+4. **What I discarded.** Reporting only the 8.5 % saving. There were 17 bad lots to test it on: too few.
+5. **What I would do.** Collect about 278 failures in the evaluation period, roughly 9 more months at that pace, and decide again.
+
+## What your company would need
+
+| You need | Detail |
+|---|---|
+| Data | Date, lot result and the measurements taken before the result |
+| Costs | Missing a bad lot, inspecting one and reworking a failure |
+| A person | Whoever decides to release or hold a lot |
+
+The demo takes your file and returns one of three answers: deploy, do not deploy or collect more data.
+
+**Does this happen where you work?** [Write to me](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Provenance.** Version 2 of a personal project started in October 2026. The history keeps the original dates; the author's details were unified.
+
+---
+
+# Technical detail
 
 **An end-to-end decision-support system for industrial quality:** it predicts which semiconductor lots (SECOM) are at risk of failing, translates the result into pesos saved or spent, serves it as an API and a dashboard, and watches its own degradation. Predictive maintenance on NASA C-MAPSS lives in its own repository: [predictive-maintenance-survival-cmapss](https://github.com/jesusrlgonzalez/predictive-maintenance-survival-cmapss).
 

@@ -1,10 +1,38 @@
-# Predictive Quality · MLOps
+# Veto: ¿vale la pena un modelo de calidad?
 
-*[English](README.md) · Español*
+*[English](README.md) · Español · [Deutsch](README.de.md)*
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/veto-quality-model/)**
+**[Pruébalo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/veto-quality-model/)**
 
-> **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/vale-la-pena-un-modelo-de-calidad/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
+**La pregunta.** Una línea de semiconductores tiene 590 sensores y pocos lotes malos. ¿Conviene poner un modelo que avise cuáles revisar?
+
+**La respuesta: todavía no.** El ahorro estimado fue de 7,250 pesos en 313 lotes, pero su intervalo va de perder 22 mil a ganar 20 mil. Con eso no pondría el modelo en la línea. Los lotes son reales (SECOM, 2008); los costos son supuestos míos.
+
+## Cómo lo pensé
+
+1. **Lo que parecía.** Al repartir los lotes al azar, el modelo se veía mejor: 0.154 de precisión media (PR-AUC).
+2. **Lo que me detuvo.** Al azar, el modelo aprende de lotes futuros. Una planta no puede hacer eso. Al respetar el orden de las fechas bajó a 0.089, cerca de no tener modelo (0.054).
+3. **Contra qué lo comparé.** No contra otro modelo, sino contra lo que la planta puede hacer sin él: dejar pasar todo (85,000 pesos) o revisar todo (86,750). Con el modelo, 77,750.
+4. **Lo que descarté.** Presentar solo el ahorro de 8.5 %. Había 17 lotes malos para comprobarlo: muy pocos.
+5. **Lo que haría.** Juntar cerca de 278 fallas en el periodo de evaluación, unos 9 meses más a ese ritmo, y volver a decidir.
+
+## Qué haría falta en tu empresa
+
+| Necesitas | Detalle |
+|---|---|
+| Datos | Fecha, resultado del lote y las mediciones tomadas antes del resultado |
+| Costos | Dejar pasar un lote malo, revisar uno y retrabajar una falla |
+| Una persona | Quien decide si se libera o se detiene un lote |
+
+La demo acepta tu archivo y devuelve una de tres respuestas: desplegar, no desplegar o juntar más datos.
+
+**¿Esto te pasa en tu trabajo?** [Escríbeme](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Procedencia.** Versión 2 de un proyecto propio iniciado en octubre de 2026. El historial conserva las fechas originales; se unificaron los datos del autor.
+
+---
+
+# Detalle técnico
 
 **Sistema de soporte a decisiones de calidad industrial, de punta a punta:** predice qué lotes de semiconductores (SECOM) tienen riesgo de falla, traduce el resultado a pesos ahorrados o gastados, lo expone como API y dashboard, y vigila su propia degradación. El mantenimiento predictivo con NASA C-MAPSS está en su propio repositorio: [predictive-maintenance-survival-cmapss](https://github.com/jesusrlgonzalez/predictive-maintenance-survival-cmapss).
 
@@ -25,7 +53,7 @@ La lección de SECOM es el producto: **saber si un modelo de calidad paga antes 
 
 Tres procesos simulados, uno por dictamen: inyección de plástico con señal clara → **desplegar** (36 mil pesos de ahorro en 300 lotes, intervalo del 95 %: 25 a 43 mil); el mismo proceso con señal moderada y 10 meses de datos → **recolectar más datos** (≈ 53 fallas en el periodo evaluado, ≈ 10 meses más); 120 sensores con ruido como SECOM → **no desplegar**. Todo corre con scikit-learn en el navegador. Protocolo de piloto: [`docs/MVP_PILOTO.md`](docs/MVP_PILOTO.md).
 
-## Taxonomía de decisión (ventaja competitiva)
+## Taxonomía de decisión
 ```mermaid
 flowchart LR
   L[Lote] --> Q{Puntaje}

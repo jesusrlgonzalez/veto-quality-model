@@ -4,6 +4,9 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### Changed
+- Repository renamed to `veto-quality-model`. The READMEs open with the question, the answer and how it was reached; a short German README was added. The model, the data and the figures are unchanged.
+
 ### Added
 - Adversarial leakage tests (`tests/test_data_leakage.py`): the full training script runs on synthetic lots with spies on the pipeline and the threshold search; they check that the holdout evaluation comes from a model fitted only on earlier lots, that every prediction on holdout lots learns only from the past, that the threshold never sees holdout labels and that sensor cleaning ignores future lots.
 - One-page governance report (`GOVERNANCE_REPORT.md`, Spanish): titled «Recolectar más datos; no desplegar hoy», it separates the algorithmic classification (the project's rule gives «recolectar más datos» on the historical SECOM case) from the operational recommendation (do not deploy today), alternatives, cost of error, re-evaluation and suspension criteria; `tests/test_governance.py` recomputes the verdict and checks every figure against `reports/metrics.json`.
