@@ -16,6 +16,8 @@
 4. **Lo que descarté.** Presentar solo el ahorro de 8.5 %. Había 17 lotes malos para comprobarlo: muy pocos.
 5. **Lo que haría.** Juntar cerca de 278 fallas en el periodo de evaluación, unos 9 meses más a ese ritmo, y volver a decidir.
 
+Vengo de la ingeniería industrial y de la formación en auditoría ISO 9001. Por eso no empecé por el algoritmo, sino por la pregunta que haría un auditor: ¿qué evidencia tengo para cambiar el proceso? Aquí no bastaba, y decirlo a tiempo también es un resultado.
+
 ## Qué haría falta en tu empresa
 
 | Necesitas | Detalle |
@@ -43,7 +45,7 @@ Este sistema convierte datos de 590 sensores en una **decisión por lote** (libe
 
 ![Dashboard](docs/img/dashboard_impacto.png)
 
-## Evalúa tu proceso antes de invertir (MVP)
+## Evalúa tu proceso antes de invertir
 
 La lección de SECOM es el producto: **saber si un modelo de calidad paga antes de desplegarlo**. En la [demo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops), modo **«Evalúa tu proceso»**, o con `make dictamen LOTES=lotes.csv`:
 
@@ -70,6 +72,7 @@ El umbral sale de minimizar costo, no de maximizar F1; la banda intermedia exist
 | El modelo ahorra dinero | IC95 % del ahorro incluye cero; negativo con razones de costo 5, 10 y 80 | Se publica la incertidumbre y la sensibilidad; se compara con la mejor alternativa simple |
 | SHAP identifica causas del proceso | Solo ~52 % del top-10 se mantiene al reentrenar | Se retira la afirmación; los alias se marcan como hipotéticos |
 | KNN es claramente mejor imputación | 0.094 vs 0.089 vs 0.088, dentro del ruido | Se declara empate práctico |
+
 Más casos en [`docs/ERRORES_Y_PRUEBAS.md`](docs/ERRORES_Y_PRUEBAS.md).
 
 ## Decisiones de diseño

@@ -16,6 +16,8 @@
 4. **What I discarded.** Reporting only the 8.5 % saving. There were 17 bad lots to test it on: too few.
 5. **What I would do.** Collect about 278 failures in the evaluation period, roughly 9 more months at that pace, and decide again.
 
+I come from industrial engineering and ISO 9001 audit training. That is why I did not start with the algorithm, but with the question an auditor would ask: what evidence do I have to change the process? Here it was not enough, and saying so in time is also a result.
+
 ## What your company would need
 
 | You need | Detail |
@@ -43,7 +45,7 @@ The system turns data from 590 sensors into a **decision per lot** (release, mon
 
 ![Dashboard](docs/img/dashboard_impacto.png)
 
-## Evaluate your own process before investing (MVP)
+## Evaluate your own process before investing
 
 SECOM's lesson is the product: **find out whether a quality model pays off before deploying it**. In the [live demo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops), mode **«Evalúa tu proceso»** (Spanish), or `make dictamen LOTES=lots.csv`:
 
@@ -70,6 +72,7 @@ The threshold comes from minimising cost, not maximising F1; the middle band exi
 | The model saves money | The 95 % CI of the saving includes zero; negative at cost ratios 5, 10 and 80 | Uncertainty and sensitivity are published; comparison with the best simple alternative |
 | SHAP identifies process causes | Only ~52 % of the top 10 survives retraining | Claim withdrawn; aliases marked as hypothetical |
 | KNN is clearly the better imputation | 0.094 vs 0.089 vs 0.088, within noise | Declared a practical tie |
+
 
 More cases in [`docs/ERRORES_Y_PRUEBAS.md`](docs/ERRORES_Y_PRUEBAS.md) (Spanish).
 
