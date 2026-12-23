@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predictive quality on SECOM | Jesús R. L. González</title>
 <meta name="description" content="590 sensors per lot, a weak signal and a process that changes month to month. The system ranks lots by risk, sets the threshold by cost and reports the saving with its uncertainty.">
-<meta property="og:title" content="Which semiconductor lots should be held for inspection?">
+<meta property="og:title" content="Is a quality model worth it?">
 <meta property="og:description" content="Not proven economic saving: 95 % interval −22k to +20k MXN">
 <meta property="og:image" content="https://jesusrlgonzalez.github.io/veto-quality-model/figures/costo_vs_umbral.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 /* Señal de campo: tokens del archivo de Figma «Predix · MVP 3», propuesta B */
 :root{--blanco:#FFFFFF;--negro-senal:#0E0F11;--amarillo-vial:#FFD21F;--agotado:#D7261E;--a-favor:#1F7A3D;--gris-texto:#4A4E54;--linea:#C9CDD1;--fondo:#F6F7F5;--salida:cubic-bezier(.2,.8,.2,1);color-scheme:light}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--blanco);color:var(--negro-senal);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;font-variant-numeric:tabular-nums}
 a{color:var(--negro-senal);text-underline-offset:.18em;text-decoration-thickness:1.5px}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--negro-senal);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo-vial);border-radius:4px}
@@ -68,7 +68,7 @@ footer a{font-weight:600}
 <main>
 <div class="hero">
 <div>
-<h1>Which semiconductor lots should be held for inspection?</h1>
+<h1>Is a quality model worth it?</h1>
 <p class="lead">590 sensors per lot, a weak signal and a process that changes month to month. The system ranks lots by risk, sets the threshold by cost and reports the saving with its uncertainty.</p>
 <div class="actions"><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops">Open the live demo</a><a class="btn secondary" href="https://github.com/jesusrlgonzalez/veto-quality-model">Read the code</a></div>
 </div>
@@ -79,7 +79,7 @@ footer a{font-weight:600}
 <section class="two"><div><h2>How the decision was made</h2><ol><li>Chronological split; expanding-window validation inside training.</li><li>Sensor cleaning fitted only on each fold&#x27;s past.</li><li>Threshold by expected cost, not by F1.</li><li>One holdout evaluation, stress tests and drift monitoring.</li></ol></div><div><h2>What it does not claim</h2><ul><li>The saving is not statistically demonstrated.</li><li>Sensor names are anonymous; SHAP rankings are leads, not causes.</li><li>Costs are assumptions in the configuration.</li></ul><p><a href="https://github.com/jesusrlgonzalez/veto-quality-model/blob/main/MODEL_CARD.md">Model Card</a> and full evidence in the repository.</p></div></section>
 <section><div class="demo"><div><h2>Try it</h2><p>See each lot&#x27;s risk, the recommended action and the observed failure rate of similar lots.</p></div><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops">Open the live demo</a></div></section>
 </main>
-<footer><p>Do you have this problem in your company? <a href="https://jesusrlgonzalez.github.io/landing/soluciones/vale-la-pena-un-modelo-de-calidad/">See what I propose</a> or my <a href="https://jesusrlgonzalez.github.io/landing/productos/">products and services</a> (in Spanish).</p><p>Other projects</p><ul><li><a href="https://jesusrlgonzalez.github.io/aps-failure-intelligence/">APS failure triage</a></li><li><a href="https://jesusrlgonzalez.github.io/steel-plates-quality-mlops/">Steel-plate defect classification</a></li><li><a href="https://jesusrlgonzalez.github.io/predictive-maintenance-survival-cmapss/">Condition-based maintenance</a></li><li><a href="https://jesusrlgonzalez.github.io/scrap-copq-analytics/">Scrap and cost of poor quality</a></li><li><a href="https://jesusrlgonzalez.github.io/predix/">Demand and inventory for grocery stores</a></li></ul><p>Jesús R. L. González, data scientist in manufacturing operations and quality.</p></footer>
+<footer><p>Do you have this problem in your company? <a href="https://jesusrlgonzalez.github.io/landing/soluciones/vale-la-pena-un-modelo-de-calidad/">See what I propose</a> or my <a href="https://jesusrlgonzalez.github.io/landing/productos/">products and services</a> (in Spanish).</p><p>Other projects</p><ul><li><a href="https://jesusrlgonzalez.github.io/triage-fleet-failures/">APS failure triage</a></li><li><a href="https://jesusrlgonzalez.github.io/steel-plates-quality-mlops/">Steel-plate defect classification</a></li><li><a href="https://jesusrlgonzalez.github.io/predictive-maintenance-survival-cmapss/">Condition-based maintenance</a></li><li><a href="https://jesusrlgonzalez.github.io/pareto-scrap-cost/">Scrap and cost of poor quality</a></li><li><a href="https://jesusrlgonzalez.github.io/balance-route-orders/">Demand and inventory for grocery stores</a></li></ul><p>Jesús R. L. González, data scientist in manufacturing operations and quality.</p></footer>
 </div>
 </body>
 </html>
