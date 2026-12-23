@@ -23,7 +23,7 @@
   ],
   "short_description": "Is a quality model worth deploying? Try your lots",
   "summary": "SECOM semiconductor lots, or upload your own process history: a one-page viability verdict (deploy / do not deploy / collect more data) with audit-style findings, computed in your browser.",
-  "repo": "predictive-quality-mlops",
+  "repo": "veto-quality-model",
   "license": "mit",
   "streamlitConfig": {
     "theme.base": "light",

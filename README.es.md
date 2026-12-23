@@ -2,7 +2,7 @@
 
 *[English](README.md) · Español*
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/predictive-quality-mlops/)**
+**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/predictive-quality-mlops)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/veto-quality-model/)**
 
 > **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/vale-la-pena-un-modelo-de-calidad/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
 
